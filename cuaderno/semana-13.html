@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuaderno | Semana 13</title>
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="/css/cuaderno/semana-general.css" />
+  </head>
+
+  <body>
+    <div id="navbar"></div>
+
+    <main class="week">
+      <header class="week-header">
+        <p class="week-label">SEMANA 13</p>
+
+        <h1>Diseño y desarrollo de APIs RESTful</h1>
+
+        <p class="week-description">
+          Desarrollo de APIs con Spring y Django REST Framework, aplicando
+          operaciones CRUD, validaciones, documentación OpenAPI, paginación,
+          filtros, autenticación y seguridad para casos reales.
+        </p>
+      </header>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+
+          <div>
+            <p class="section-label">APRENDIZAJE</p>
+            <h2>Temas aprendidos</h2>
+          </div>
+        </div>
+
+        <div class="topics">
+          <article class="topic">
+            <span class="topic-number">Tema 01</span>
+
+            <h3>Diseño de APIs RESTful</h3>
+
+            <p>
+              Una API REST organiza los recursos mediante rutas y métodos HTTP
+              para consultar, crear, actualizar y eliminar información. La
+              separación entre cliente y servidor permite que distintas
+              interfaces consuman los mismos servicios.
+            </p>
+          </article>
+
+          <article class="topic">
+            <span class="topic-number">Tema 02</span>
+
+            <h3>Serialización, validaciones y consultas</h3>
+
+            <p>
+              Los serializadores transforman modelos en representaciones JSON y
+              validan los datos recibidos. Los filtros y la paginación
+              permiten consultar colecciones de recursos de manera controlada y
+              eficiente.
+            </p>
+          </article>
+
+          <article class="topic">
+            <span class="topic-number">Tema 03</span>
+
+            <h3>Seguridad y documentación de servicios</h3>
+
+            <p>
+              La autenticación, los permisos, CORS, CSRF y los límites de tasa
+              ayudan a proteger los endpoints. OpenAPI y Swagger describen las
+              rutas y facilitan probar los servicios desde una interfaz
+              interactiva.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+
+          <div>
+            <p class="section-label">ACTIVIDADES</p>
+            <h2>APIs para gestión y catálogo</h2>
+          </div>
+        </div>
+
+        <div class="activities">
+          <article class="activity">
+            <div class="activity-header">
+              <span class="activity-number">Semana 13 · Actividad 01</span>
+
+              <h3>API REST para la gestión de docentes</h3>
+            </div>
+
+            <div class="activity-content">
+              <div class="activity-block">
+                <h4>Descripción</h4>
+
+                <p>
+                  Se planteó una API RESTful para administrar docentes mediante
+                  Jakarta EE y Spring, con persistencia en MySQL. La entidad
+                  Docente requiere operaciones CRUD y consultas por ciudad,
+                  años de servicio y edad promedio.
+                </p>
+
+                <p>
+                  La práctica también solicita paginación, documentación
+                  Swagger, manejo global de excepciones y validaciones para el
+                  correo, el tiempo de servicio y la fecha de nacimiento.
+                </p>
+              </div>
+
+              <div class="activity-block">
+                <h4>Procedimiento</h4>
+
+                <ol>
+                  <li>
+                    Configurar el proyecto Spring con Maven, Java, Spring Web,
+                    Spring Data JPA, MySQL, Validation y Lombok.
+                  </li>
+                  <li>
+                    Definir la entidad Docente y conectarla con la base de datos
+                    mediante el repositorio de persistencia.
+                  </li>
+                  <li>
+                    Implementar endpoints CRUD y consultas por ciudad,
+                    experiencia y edad promedio.
+                  </li>
+                  <li>
+                    Incorporar paginación al listado y reglas de validación para
+                    los datos de cada docente.
+                  </li>
+                  <li>
+                    Documentar los endpoints con Swagger y centralizar el manejo
+                    de excepciones de la API.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="activity-block">
+                <h4>Resultados</h4>
+
+                <p>
+                  Las evidencias presentan la configuración inicial del
+                  proyecto, la documentación interactiva de los endpoints de
+                  docentes y la organización de los módulos del sistema.
+                </p>
+
+                <div class="result-images">
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-01-img-01.png"
+                    alt="Configuración de Spring Initializr para la API de docentes"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-01-img-02.png"
+                    alt="Documentación Swagger de las operaciones de docentes"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-01-img-03.png"
+                    alt="Organización de carpetas del proyecto de gestión de docentes"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="activity">
+            <div class="activity-header">
+              <span class="activity-number">Semana 13 · Actividad 02</span>
+
+              <h3>API REST para el catálogo de TecnoMarket Perú</h3>
+            </div>
+
+            <div class="activity-content">
+              <div class="activity-block">
+                <h4>Descripción</h4>
+
+                <p>
+                  Se diseñó una API production-ready con Django REST Framework,
+                  aplicando principios REST y HATEOAS básico. La propuesta
+                  incluye serialización avanzada, ViewSet y Router, paginación,
+                  filtros por parámetros y throttling.
+                </p>
+
+                <p>
+                  El trabajo contempla el consumo desde una interfaz SPA,
+                  configuración de CORS y gestión de CSRF, pruebas con
+                  herramientas HTTP y documentación OpenAPI/Swagger. La
+                  arquitectura queda preparada para desacoplar componentes y
+                  avanzar hacia microservicios.
+                </p>
+              </div>
+
+              <div class="activity-block">
+                <h4>Procedimiento</h4>
+
+                <ol>
+                  <li>
+                    Modelar los recursos del catálogo y preparar sus
+                    serializadores con las validaciones correspondientes.
+                  </li>
+                  <li>
+                    Exponer las operaciones mediante ViewSet y Router, y
+                    configurar paginación y filtros por parámetros de consulta.
+                  </li>
+                  <li>
+                    Aplicar throttling y preparar CORS y CSRF para las
+                    solicitudes de clientes SPA/AJAX.
+                  </li>
+                  <li>
+                    Probar los endpoints con herramientas HTTP y generar la
+                    documentación OpenAPI/Swagger.
+                  </li>
+                  <li>
+                    Consumir la API desde el catálogo y comprobar navegación,
+                    filtros, estados y paginación de productos.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="activity-block">
+                <h4>Resultados</h4>
+
+                <p>
+                  Las capturas muestran el catálogo de productos, el panel
+                  administrativo con filtros y estados, y la documentación de
+                  los endpoints de productos y categorías.
+                </p>
+
+                <div class="result-images">
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-02-img-01.png"
+                    alt="Catálogo web de productos de TecnoMarket Perú"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-02-img-02.png"
+                    alt="Panel administrativo con productos y filtros del catálogo"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-02-img-03.png"
+                    alt="Documentación OpenAPI de productos, categorías y sistema"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="activity">
+            <div class="activity-header">
+              <span class="activity-number">Semana 13 · Actividad 03</span>
+
+              <h3>APIs para Biblioteca UNCP y TecnoMarket Perú</h3>
+            </div>
+
+            <div class="activity-content">
+              <div class="activity-block">
+                <h4>Descripción</h4>
+
+                <p>
+                  Se desarrollaron dos casos de estudio con Django REST
+                  Framework. La API de la Biblioteca Central de la UNCP gestiona
+                  libros, autores, categorías, préstamos y perfiles de
+                  estudiantes, docentes y personal.
+                </p>
+
+                <p>
+                  El segundo caso modela TecnoMarket Perú con catálogo
+                  tecnológico, filtros, carrito, checkout, seguimiento de
+                  órdenes y reseñas de compra verificada. Ambos casos se
+                  organizaron en aplicaciones separadas y comparten
+                  autenticación, permisos base, paginación y documentación
+                  OpenAPI.
+                </p>
+              </div>
+
+              <div class="activity-block">
+                <h4>Procedimiento</h4>
+
+                <ol>
+                  <li>
+                    Separar los casos de Biblioteca y TecnoMarket en
+                    aplicaciones Django dentro del mismo proyecto.
+                  </li>
+                  <li>
+                    Modelar libros, autores, categorías, préstamos y perfiles,
+                    con validaciones de negocio para las operaciones de
+                    biblioteca.
+                  </li>
+                  <li>
+                    Modelar productos, carrito, checkout, órdenes y reseñas
+                    verificadas para la tienda tecnológica.
+                  </li>
+                  <li>
+                    Reutilizar autenticación, permisos, paginación y
+                    documentación, y configurar CORS para los orígenes
+                    autorizados.
+                  </li>
+                  <li>
+                    Revisar los endpoints y las respuestas de paginación desde
+                    la documentación y las pruebas de las APIs.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="activity-block">
+                <h4>Resultados</h4>
+
+                <p>
+                  La documentación OpenAPI reúne los recursos de Biblioteca y
+                  TecnoMarket. Las evidencias también muestran respuestas
+                  paginadas y los encabezados CORS configurados para los
+                  orígenes permitidos.
+                </p>
+
+                <div class="result-images">
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-03-img-01.png"
+                    alt="Documentación OpenAPI de las APIs de Biblioteca y TecnoMarket"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana13/semana-13-actividad-03-img-02.png"
+                    alt="Ejemplos de respuestas paginadas y encabezados CORS de las APIs"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reflection-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+
+          <div>
+            <p class="section-label">REFLEXIÓN</p>
+            <h2>Reflexión personal</h2>
+          </div>
+        </div>
+
+        <div class="reflection">
+          <article class="reflection-item">
+            <h3>¿Qué aprendí?</h3>
+
+            <p>
+              Aprendí a diseñar APIs con recursos y operaciones REST, validar
+              datos, organizar endpoints y documentar contratos con OpenAPI.
+              También comprendí la importancia de paginar y filtrar resultados,
+              y de proteger el consumo mediante autenticación, permisos, CORS,
+              CSRF y throttling.
+            </p>
+          </article>
+
+          <article class="reflection-item">
+            <h3>¿Cómo aprendí?</h3>
+
+            <p>
+              Apliqué los conceptos en servicios desarrollados con Spring y
+              Django REST Framework, desde una API de gestión de docentes hasta
+              los casos de Biblioteca y TecnoMarket. La documentación y las
+              pruebas de endpoints ayudaron a verificar cómo se exponen y
+              consumen los recursos.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="../js/components.js" defer></script>
+  </body>
+</html>
