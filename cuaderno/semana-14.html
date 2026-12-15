@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuaderno | Semana 14</title>
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="/css/cuaderno/semana-general.css" />
+  </head>
+
+  <body>
+    <div id="navbar"></div>
+
+    <main class="week">
+      <header class="week-header">
+        <p class="week-label">SEMANA 14</p>
+
+        <h1>Contenerización de aplicaciones Django con Docker</h1>
+
+        <p class="week-description">
+          Empaquetado de una API Django REST Framework con Docker y Docker
+          Compose, incorporando PostgreSQL, usuario no-root, health check y un
+          despliegue local reproducible.
+        </p>
+      </header>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+
+          <div>
+            <p class="section-label">APRENDIZAJE</p>
+            <h2>Temas aprendidos</h2>
+          </div>
+        </div>
+
+        <div class="topics">
+          <article class="topic">
+            <span class="topic-number">Tema 01</span>
+
+            <h3>Imágenes y multi-stage build</h3>
+
+            <p>
+              Un Dockerfile describe las capas de una imagen y permite
+              reconstruir el entorno de la aplicación de forma reproducible. El
+              multi-stage build separa la etapa de compilación, donde se
+              instalan las dependencias en un entorno virtual, de la etapa de
+              ejecución, que solo conserva lo necesario para reducir el tamaño
+              de la imagen y su superficie de ataque.
+            </p>
+          </article>
+
+          <article class="topic">
+            <span class="topic-number">Tema 02</span>
+
+            <h3>Orquestación con Docker Compose</h3>
+
+            <p>
+              Docker Compose permite definir varios servicios y conectarlos
+              mediante una red interna. La API y PostgreSQL se ejecutan en
+              contenedores separados, comparten variables de entorno y
+              conservan los datos en volúmenes. Las dependencias y los health
+              checks aseguran que cada servicio esté disponible antes de
+              iniciar el siguiente.
+            </p>
+          </article>
+
+          <article class="topic">
+            <span class="topic-number">Tema 03</span>
+
+            <h3>Seguridad operativa y health checks</h3>
+
+            <p>
+              La imagen final utiliza un usuario sin privilegios con UID y GID
+              1001, ejecuta Gunicorn en lugar del servidor de desarrollo y
+              expone un endpoint de salud que comprueba Django y la base de
+              datos. El entrypoint aplica migraciones y datos de ejemplo antes
+              de arrancar, mientras que los secretos se gestionan con variables
+              de entorno y archivos <strong>.env</strong>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+
+          <div>
+            <p class="section-label">ACTIVIDADES</p>
+            <h2>Despliegue local de product_service</h2>
+          </div>
+        </div>
+
+        <div class="activities">
+          <article class="activity">
+            <div class="activity-header">
+              <span class="activity-number">Semana 14 · Actividad 01</span>
+
+              <h3>Contenerización de la API de productos con Docker Compose</h3>
+            </div>
+
+            <div class="activity-content">
+              <div class="activity-block">
+                <h4>Descripción</h4>
+
+                <p>
+                  Se contenerizó <strong>product_service</strong>, una API de
+                  productos construida con Django 5 y Django REST Framework,
+                  para ejecutarla de forma aislada y reproducible. La
+                  aplicación expone el CRUD de productos en
+                  <strong>/api/products/</strong> y requiere comunicarse con una
+                  base de datos PostgreSQL ejecutada en un contenedor separado.
+                </p>
+
+                <p>
+                  El Dockerfile aplica un multi-stage build con
+                  <strong>python:3.11-slim</strong>, crea un usuario no-root,
+                  usa variables de entorno para la configuración y arranca con
+                  Gunicorn. Docker Compose orquesta la API y PostgreSQL,
+                  mientras que el entrypoint aplica migraciones, carga datos de
+                  demostración y el health check valida la disponibilidad del
+                  servicio.
+                </p>
+              </div>
+
+              <div class="activity-block">
+                <h4>Procedimiento</h4>
+
+                <ol>
+                  <li>
+                    Crear un Dockerfile multi-stage con una etapa de
+                    compilación que instala las dependencias en un entorno
+                    virtual y una etapa de ejecución basada en la imagen slim.
+                  </li>
+                  <li>
+                    Definir el usuario sin privilegios, copiar el entrypoint y
+                    los archivos estáticos, exponer el puerto 8000 y configurar
+                    el health check del contenedor.
+                  </li>
+                  <li>
+                    Elaborar el archivo <strong>docker-compose.yml</strong> con
+                    los servicios de la API y PostgreSQL, la red interna, las
+                    variables de entorno y el volumen de persistencia.
+                  </li>
+                  <li>
+                    Configurar Django para leer la conexión a la base de datos
+                    desde el entorno y preparar el entrypoint para aplicar
+                    migraciones y cargar el seed de productos.
+                  </li>
+                  <li>
+                    Levantar el stack, comprobar los logs y la comunicación
+                    entre servicios, consultar <strong>/api/products/</strong> y
+                    documentar el despliegue en el README y
+                    <strong>.env.example</strong>.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="activity-block">
+                <h4>Resultados</h4>
+
+                <p>
+                  Las evidencias muestran la API navegable con el listado de
+                  productos y el formulario de creación, el Dockerfile con las
+                  etapas de compilación y ejecución, y la terminal donde se
+                  aplican las migraciones, se cargan cuatro productos y se
+                  atiende una solicitud <strong>GET /api/products/</strong> con
+                  respuesta 200.
+                </p>
+
+                <div class="result-images">
+                  <img
+                    src="/assets/images/cuaderno/semana14/semana-14-actividad-01-img-01.png"
+                    alt="API navegable de Django REST Framework con el listado y formulario de productos"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana14/semana-14-actividad-01-img-02.png"
+                    alt="Dockerfile multi-stage con usuario no-root, health check y Gunicorn"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana14/semana-14-actividad-01-img-03.png"
+                    alt="Terminal con migraciones, carga de productos y solicitud exitosa a la API"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reflection-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+
+          <div>
+            <p class="section-label">REFLEXIÓN</p>
+            <h2>Reflexión personal</h2>
+          </div>
+        </div>
+
+        <div class="reflection">
+          <article class="reflection-item">
+            <h3>¿Qué aprendí?</h3>
+
+            <p>
+              Aprendí a empaquetar una aplicación Django en una imagen Docker
+              reproducible, separando la compilación de la ejecución y
+              ejecutando el proceso con un usuario sin privilegios. También
+              comprendí cómo Docker Compose coordina la API con PostgreSQL,
+              cómo se configuran las variables de entorno y cómo un health
+              check permite verificar que el servicio y la base de datos estén
+              disponibles.
+            </p>
+          </article>
+
+          <article class="reflection-item">
+            <h3>¿Cómo aprendí?</h3>
+
+            <p>
+              Lo apliqué sobre <strong>product_service</strong>: construí el
+              Dockerfile, levanté los servicios con Docker Compose, ejecuté las
+              migraciones y el seed desde el entrypoint, y validé la API desde
+              el navegador. Comparar el servidor de desarrollo con Gunicorn y
+              revisar las capas de la imagen ayudó a entender las buenas
+              prácticas de seguridad y despliegue que servirán como base para
+              la arquitectura de microservicios.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="../js/components.js" defer></script>
+  </body>
+</html>

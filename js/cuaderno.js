@@ -75,7 +75,14 @@ const weeks = [
     description: "Formularios, Django Admin, middleware, autenticación y gestión de datos con seguridad",
     image: "/assets/images/cuaderno/semana12/semana-12-actividad-01-img-02.png",
     tags: ["Django", "Admin", "Forms", "Middleware", "Seguridad", "Roles"],
-  }
+  },
+  {
+    number: 13,
+    title: "Semana 13",
+    description: "Diseño de APIs RESTful con Spring y Django REST Framework, documentación, paginación y seguridad",
+    image: "/assets/images/cuaderno/semana13/semana-13-actividad-01-img-02.png",
+    tags: ["REST", "Spring", "Django REST Framework", "OpenAPI", "Swagger", "Seguridad"],
+  },
 ];
 
 function createWeekCard(week) {
