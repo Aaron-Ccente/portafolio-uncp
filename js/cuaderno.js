@@ -83,6 +83,20 @@ const weeks = [
     image: "/assets/images/cuaderno/semana13/semana-13-actividad-01-img-02.png",
     tags: ["REST", "Spring", "Django REST Framework", "OpenAPI", "Swagger", "Seguridad"],
   },
+  {
+    number: 14,
+    title: "Semana 14",
+    description: "Contenerización de una API Django REST Framework con Docker, Docker Compose, PostgreSQL y health checks",
+    image: "/assets/images/cuaderno/semana14/semana-14-actividad-01-img-02.png",
+    tags: ["Docker", "Docker Compose", "Django REST Framework", "PostgreSQL", "Gunicorn", "Seguridad"],
+  },
+  {
+    number: 15,
+    title: "Semana 15",
+    description: "Informe parcial del sistema CanchaYa: funcionalidades y vistas por rol",
+    image: "/assets/images/cuaderno/semana15/semana-15-actividad-01-img-02.png",
+    tags: ["React", "Vite", "Tailwind CSS", "Django REST Framework", "JWT", "Roles"],
+  },
 ];
 
 function createWeekCard(week) {

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuaderno | Semana 15</title>
+    <link rel="stylesheet" href="../css/index.css" />
+    <link rel="stylesheet" href="/css/cuaderno/semana-general.css" />
+  </head>
+
+  <body>
+    <div id="navbar"></div>
+
+    <main class="week">
+      <header class="week-header">
+        <p class="week-label">SEMANA 15</p>
+
+        <h1>Sistema CanchaYa: vistas y funcionalidades por rol</h1>
+
+        <p class="week-description">
+          Informe parcial de CanchaYa, una plataforma para publicar y reservar
+          canchas sintéticas, con un panel diferenciado para administrador,
+          dueño de complejo, organizador, capitán y jugador.
+        </p>
+      </header>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+
+          <div>
+            <p class="section-label">APRENDIZAJE</p>
+            <h2>Temas aprendidos</h2>
+          </div>
+        </div>
+
+        <div class="topics">
+          <article class="topic">
+            <span class="topic-number">Tema 01</span>
+
+            <h3>Arquitectura y autenticación</h3>
+
+            <p>
+              CanchaYa separa la interfaz y los servicios: el frontend se
+              construye con React, Vite y Tailwind CSS, mientras que el backend
+              expone una API REST con Django y Django REST Framework. El acceso
+              se protege con JWT y verificación por correo, y la navegación del
+              panel se adapta al rol del usuario autenticado.
+            </p>
+          </article>
+
+          <article class="topic">
+            <span class="topic-number">Tema 02</span>
+
+            <h3>Vistas del panel según el rol</h3>
+
+            <p>
+              El administrador gestiona usuarios, campeonatos, reservas,
+              complejos, canchas, equipos y aprobaciones. El dueño de complejo
+              administra sus complejos y las reservas recibidas; el organizador
+              sus campeonatos; el capitán explora canchas, reservas, equipo,
+              campeonatos e invitaciones; y el jugador explora canchas, reservas
+              e invitaciones. Todos los roles cuentan con Inicio y Mi perfil.
+            </p>
+          </article>
+
+          <article class="topic">
+            <span class="topic-number">Tema 03</span>
+
+            <h3>Datos de demostración y validación</h3>
+
+            <p>
+              La interfaz compilada se probó con respuestas del backend Django y
+              los datos de la base local de demostración. Las cuentas demo
+              permiten ingresar como administrador, dueño, organizador, capitán
+              y jugador con la contraseña <strong>Demo12345</strong>, lo que
+              facilita verificar la navegación, los permisos y las pantallas
+              propias de cada rol.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+
+          <div>
+            <p class="section-label">ACTIVIDADES</p>
+            <h2>Informe parcial de CanchaYa</h2>
+          </div>
+        </div>
+
+        <div class="activities">
+          <article class="activity">
+            <div class="activity-header">
+              <span class="activity-number">Semana 15 · Actividad 01</span>
+
+              <h3>Funcionalidades y vistas por rol del sistema CanchaYa</h3>
+            </div>
+
+            <div class="activity-content">
+              <div class="activity-block">
+                <h4>Descripción</h4>
+
+                <p>
+                  CanchaYa permite publicar y reservar canchas sintéticas,
+                  administrar equipos y organizar campeonatos amateur. El
+                  frontend usa React, Vite y Tailwind CSS; el backend expone una
+                  API REST con Django y Django REST Framework. El acceso se
+                  protege con JWT y verificación por correo, y la navegación del
+                  panel cambia según el rol del usuario.
+                </p>
+
+                <p>
+                  El informe parcial documenta las funcionalidades y pantallas
+                  disponibles para los cinco roles implementados. Las imágenes
+                  se capturaron de la interfaz React compilada, con respuestas
+                  del backend Django y los datos de la base local de
+                  demostración. La portada pública, el registro, el acceso y el
+                  detalle público de campeonatos se encuentran fuera del panel.
+                </p>
+              </div>
+
+              <div class="activity-block">
+                <h4>Procedimiento</h4>
+
+                <ol>
+                  <li>
+                    Ingresar desde la pantalla de acceso con las cuentas demo y
+                    comprobar que cada rol redirige a su panel correspondiente.
+                  </li>
+                  <li>
+                    Revisar el panel del administrador: usuarios, campeonatos,
+                    reservas, complejos, canchas, equipos y aprobaciones, junto
+                    con la búsqueda y la paginación de registros.
+                  </li>
+                  <li>
+                    Verificar el panel del dueño de complejo con sus complejos,
+                    canchas publicadas, horarios y reservas recibidas.
+                  </li>
+                  <li>
+                    Comprobar las vistas del organizador, el capitán y el
+                    jugador: campeonatos, exploración de canchas, reservas,
+                    equipo e invitaciones.
+                  </li>
+                  <li>
+                    Validar el acceso a Inicio y Mi perfil para todos los roles,
+                    y confirmar que la portada, el registro y el detalle público
+                    de campeonatos permanecen fuera del panel.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="activity-block">
+                <h4>Resultados</h4>
+
+                <p>
+                  Las capturas muestran la pantalla de acceso con las cuentas
+                  demo de los cinco roles, el control de usuarios del
+                  administrador con búsqueda y paginación, y el panel del dueño
+                  con sus complejos, canchas, horarios, medios de pago y
+                  reservas pendientes. El informe confirma que cada rol accede
+                  únicamente a las vistas propias de su función.
+                </p>
+
+                <div class="result-images">
+                  <img
+                    src="/assets/images/cuaderno/semana15/semana-15-actividad-01-img-01.png"
+                    alt="Pantalla de acceso de CanchaYa con las cuentas demo para cada rol"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana15/semana-15-actividad-01-img-02.png"
+                    alt="Panel del administrador con el control de usuarios, búsqueda y paginación"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/images/cuaderno/semana15/semana-15-actividad-01-img-03.png"
+                    alt="Panel del dueño de complejo con sus complejos, canchas y reservas"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reflection-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+
+          <div>
+            <p class="section-label">REFLEXIÓN</p>
+            <h2>Reflexión personal</h2>
+          </div>
+        </div>
+
+        <div class="reflection">
+          <article class="reflection-item">
+            <h3>¿Qué aprendí?</h3>
+
+            <p>
+              Aprendí a organizar una aplicación completa por roles, de modo que
+              cada usuario vea solo las vistas y acciones que le corresponden.
+              También reforcé la integración entre una interfaz React y una API
+              Django protegida con JWT, y la importancia de los datos de
+              demostración para validar los flujos de administrador, dueño de
+              complejo, organizador, capitán y jugador.
+            </p>
+          </article>
+
+          <article class="reflection-item">
+            <h3>¿Cómo aprendí?</h3>
+
+            <p>
+              Revisé la interfaz compilada con el backend en ejecución y la base
+              local de demostración, iniciando sesión con cada cuenta para
+              comparar su menú y sus pantallas. Documentar las funcionalidades
+              por rol me permitió comprobar la navegación, la paginación, las
+              reservas y la gestión de complejos, y entender cómo un mismo
+              sistema puede ofrecer experiencias distintas sin duplicar la
+              lógica principal.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="../js/components.js" defer></script>
+  </body>
+</html>
