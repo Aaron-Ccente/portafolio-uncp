@@ -1,0 +1,3 @@
+SEMANA 14 - ACTIVIDAD 01
+
+Contenerizar una aplicación Django con Django REST Framework utilizando Docker y Docker Compose, aplicando buenas prácticas de seguridad (usuario no-root, multi-stage build, variables de entorno), configurar una base de datos PostgreSQL en contenedor separado, implementar endpoint de health check, validar la comunicación entre servicios y documentar el proceso de despliegue local. Preparar la base conceptual para la arquitectura de microservicios que se abordará en la práctica grupal.
